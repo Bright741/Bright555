@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIGHT55 - Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090914;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#151326;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:2px solid #d9a52b;
+}
+.logo{font-size:27px;color:#ffc83d;font-weight:bold}
+button{
+ border:0;border-radius:9px;
+ padding:12px 18px;
+ background:#e9b52f;
+ color:#17101b;
+ font-weight:bold;
+}
+nav{
+ display:flex;justify-content:space-around;
+ background:#19172b;padding:14px 4px;
+}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{
+ margin:15px;padding:25px 15px;
+ text-align:center;border-radius:15px;
+ background:linear-gradient(135deg,#28105b,#171329,#51300a);
+ border:1px solid #b98b27;
+}
+.hero h1{font-size:38px;color:#ffca42}
+.hero p{color:#ddd}
+h2{margin:20px 15px;color:#ffc83d}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;padding:12px;
+}
+.game{
+ background:#1b1930;
+ border:1px solid #49406b;
+ padding:22px 8px;
+ text-align:center;border-radius:12px;
+}
+.game .emoji{font-size:40px}
+.game h3{margin:10px 0}
+.game p{color:#aaa;font-size:12px}
+.panel{
+ margin:15px;padding:18px;
+ background:#19172b;border-radius:12px;
+}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:8px;border:1px solid #554a70;
+ background:#0d0c18;color:white;
+}
+footer{
+ text-align:center;padding:25px;
+ color:#aaa;background:#151326;
+ margin-top:25px;
+}
+.small{font-size:12px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">♛ BRIGHT55</div>
+ <button onclick="showLogin()">Login</button>
+</header>
+
+<nav>
+ <a href="#home">Home</a>
+ <a href="#games">Games</a>
+ <a href="#wallet">Wallet</a>
+ <a href="#account">Account</a>
+</nav>
+
+<section class="hero" id="home">
+ <h1>BRIGHT55</h1>
+ <h3>WELCOME TO OUR GAMING WORLD</h3>
+ <p>Play • Enjoy • Have Fun</p>
+ <button onclick="document.getElementById('games').scrollIntoView()">
+ PLAY NOW
+ </button>
+</section>
+
+<h2>🎮 Game Categories</h2>
+<section class="games" id="games">
+ <div class="game">
+  <div class="emoji">🎰</div>
+  <h3>Slots Demo</h3>
+  <p>Free entertainment</p>
+  <button onclick="play('Slots Demo')">Play</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🎣</div>
+  <h3>Fishing Demo</h3>
+  <p>Free entertainment</p>
+  <button onclick="play('Fishing Demo')">Play</button>
+ </div>
+ <div class="game">
+  <div class="emoji">⚽</div>
+  <h3>Sports</h3>
+  <p>Sports games</p>
+  <button onclick="play('Sports')">Play</button>
+ </div>
+ <div class="game">
+  <div class="emoji">🧩</div>
+  <h3>Puzzle</h3>
+  <p>Brain games</p>
+  <button onclick="play('Puzzle')">Play</button>
+ </div>
+</section>
+
+<div class="panel" id="wallet">
+ <h2>💰 Demo Wallet</h2>
+ <h3>Demo Credits: <span id="credits">1000</span></h3>
+ <p class="small">Demo credits have no cash value and cannot be withdrawn.</p>
+ <button onclick="addCredits()">Add Demo Credits</button>
+</div>
+
+<div class="panel" id="account">
+ <h2>👤 Account Login</h2>
+ <input type="text" placeholder="Username">
+ <input type="password" placeholder="Password">
+ <button onclick="showLogin()">Login Demo</button>
+ <p class="small">Demo interface only. No real account is created.</p>
+</div>
+
+<footer>
+ <h3 style="color:#ffc83d">BRIGHT55</h3>
+ <p>Gaming • Entertainment • Fun</p>
+ <p class="small">Free-to-play demo platform</p>
+</footer>
+
+<script>
+let balance=1000;
+function play(game){
+ alert("Welcome to "+game+"! Demo game coming soon.");
+}
+function addCredits(){
+ balance+=100;
+ document.getElementById("credits").innerText=balance;
+ alert("100 Demo Credits Added!");
+}
+function showLogin(){
+ document.getElementById("account").scrollIntoView();
+}
+</script>
+</body>
+</html>
